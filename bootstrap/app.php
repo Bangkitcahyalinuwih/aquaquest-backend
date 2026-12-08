@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Middleware\BersihkanCachePublik;
+use App\Http\Middleware\CachePublikSingkat;
 use App\Http\Middleware\EnsureUserHasRole;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -20,6 +22,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectGuestsTo(fn () => null);
         $middleware->alias([
             'role' => EnsureUserHasRole::class,
+            'cache.publik' => CachePublikSingkat::class,
+            'bersihkan.cache' => BersihkanCachePublik::class,
         ]);
         $middleware->trustProxies(at: '*');
     })

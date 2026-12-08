@@ -26,14 +26,16 @@ Route::prefix('v1')->group(function () {
         Route::post('/auth/logout', [AuthController::class, 'logout']);
     });
 
-    // ---- Publik (Dila) ----
-    Route::get('/biota', [BiotaController::class, 'index']);
-    Route::get('/biota/kategori', [BiotaController::class, 'kategori']);
-    Route::get('/biota/{biota:slug}', [BiotaController::class, 'show']);
-    Route::get('/edukasi', [EdukasiController::class, 'index']);
-    Route::get('/edukasi/{konten:slug}', [EdukasiController::class, 'show']);
-    Route::get('/beranda', [BerandaController::class, 'index']);
-    Route::get('/leaderboard', [LeaderboardController::class, 'index']);
+    Route::middleware('cache.publik:60')->group(function () {
+        // ---- Publik (Dila) ----
+        Route::get('/biota', [BiotaController::class, 'index']);
+        Route::get('/biota/kategori', [BiotaController::class, 'kategori']);
+        Route::get('/biota/{biota:slug}', [BiotaController::class, 'show']);
+        Route::get('/edukasi', [EdukasiController::class, 'index']);
+        Route::get('/edukasi/{konten:slug}', [EdukasiController::class, 'show']);
+        Route::get('/beranda', [BerandaController::class, 'index']);
+        Route::get('/leaderboard', [LeaderboardController::class, 'index']);
+    });
 
     // ---- Pengguna: kuis, dashboard, koleksi, profil (Bangkit dan Dila) ----
     Route::middleware('auth:sanctum')->group(function () {
@@ -53,7 +55,7 @@ Route::prefix('v1')->group(function () {
     });
 
     // ---- Admin (Dila dan Bangkit) ----
-    Route::middleware(['auth:sanctum', 'role:admin'])->prefix('admin')->group(function () {
+    Route::middleware(['auth:sanctum', 'role:admin', 'bersihkan.cache'])->prefix('admin')->group(function () {
         // dashboard (Dila, D6)
         Route::get('/dashboard', [DashboardAdminController::class, 'index']);
 
@@ -85,4 +87,5 @@ Route::prefix('v1')->group(function () {
         Route::put('/kartu/{kartu:id}', [KartuAdminController::class, 'update']);
         Route::delete('/kartu/{kartu:id}', [KartuAdminController::class, 'destroy']);
     });
+
 });
