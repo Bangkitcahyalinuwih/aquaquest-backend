@@ -42,6 +42,8 @@ if [ "$1" = "apache2-foreground" ]; then
         fi
     fi
 
+     php artisan aquaquest:salin-gambar-seed || echo "[entrypoint] salin gambar seed dilewati."
+
     php artisan config:cache
     php artisan route:cache || echo "[entrypoint] route:cache dilewati."
 
